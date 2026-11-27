@@ -25,7 +25,7 @@ Mayan EDMS 是一个可在自有 NAS 上运行的容器应用。
 docker run -d --name mayan-edms --restart unless-stopped -e TZ=Asia/Shanghai mayanedms/mayanedms:s4
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+Mayan EDMS 官方部署需要 PostgreSQL、Redis 和 RabbitMQ；本仓库 Compose 已按官方依赖关系补齐，Web 端口为容器 8000。数据目录均映射到 NAS 应用目录，不使用 host network 或 privileged。
 
 ## 配置与数据
 
