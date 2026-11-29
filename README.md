@@ -4,10 +4,10 @@ TOS 应用仓库说明：Mayan EDMS 的容器化部署与应用中心打包准�
 
 ## 应用简介
 
-Mayan EDMS 是一个可在自有 NAS 上运行的容器应用。
+Mayan EDMS 是一套自托管文档管理系统，提供文档摄取、全文检索、元数据、工作流和权限管理；Web 服务由 Mayan 容器提供，数据依赖 PostgreSQL、Redis 和 RabbitMQ。
 
 - 上游项目：https://www.mayan-edms.com
-- Docker 镜像：mayanedms/mayanedms:s4
+- Docker 镜像：`mayanedms/mayanedms:s4`
 - 项目仓库：https://github.com/waskevin/tnas-app-mayan-edms
 
 ## 双架构支持
@@ -25,7 +25,7 @@ Mayan EDMS 是一个可在自有 NAS 上运行的容器应用。
 docker run -d --name mayan-edms --restart unless-stopped -e TZ=Asia/Shanghai mayanedms/mayanedms:s4
 ```
 
-Mayan EDMS 官方部署需要 PostgreSQL、Redis 和 RabbitMQ；本仓库 Compose 已按官方依赖关系补齐，Web 端口为容器 8000。数据目录均映射到 NAS 应用目录，不使用 host network 或 privileged。
+Mayan EDMS 官方部署需要 PostgreSQL、Redis 和 RabbitMQ；本仓库 Compose 已按官方依赖关系补齐，Web 端口为容器 8000。数据目录均映射到 NAS 应用目录，不使用 host network 或 privileged。正式预检必须等待数据库迁移和 Web listener 均完成后，才接受运行证据。
 
 ## 配置与数据
 
