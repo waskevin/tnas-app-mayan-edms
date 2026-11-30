@@ -45,7 +45,6 @@ Mayan EDMS 官方部署需要 PostgreSQL、Redis 和 RabbitMQ；本仓库 Compos
 - 上游：https://www.mayan-edms.com
 - 镜像：https://hub.docker.com/r/mayanedms/mayanedms
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
